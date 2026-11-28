@@ -119,7 +119,7 @@ public final class CareersOrbitClient: Sendable {
         try connection.url("/jobs/\(Connection.encode(slug))/applications")
     }
 
-    /// Sends an application. A second application to the same job from the same email updates the first.
+    /// Sends an application. A second application to the same job from the same email keeps the first unchanged and answers `updated == true`.
     public func apply(to slug: String, _ application: CareersApplication, files: CareersApplicationFiles = .init()) async throws -> CareersApplicationResult {
         guard application.privacyAccepted else {
             throw CareersOrbitError.invalidInput("An application needs privacyAccepted: true, once the candidate has agreed to the privacy notice")

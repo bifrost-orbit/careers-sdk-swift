@@ -67,7 +67,7 @@ for job in list.items {
 | `filters(locale:)` | Departments, locations, job types and workplaces that have live jobs, with counts |
 | `site(locale:)` | The career site's name, introduction, logo, colours, languages and current privacy notice |
 | `sitemap()` | Every live job with its address in each language |
-| `apply(to:_:files:)` | Sends an application. A second one to the same job from the same email updates the first. |
+| `apply(to:_:files:)` | Sends an application. A second one to the same job from the same email keeps the first unchanged, and the confirmation email points the person to the candidate portal. |
 | `joinTalentPool(_:)` | Keeps someone's details for future jobs |
 | `trackJob(_:kind:source:utmSource:)` | Counts a view or an apply start for the reports. Never throws. |
 
@@ -128,6 +128,7 @@ Everything throws `CareersOrbitError`, apart from `CancellationError` when the c
 | `.notFound(message:)` | `404`: no such job, or it isn't live |
 | `.unauthorized(message:)` | `401`: the key was refused, revoked or has expired |
 | `.signedOut(message:)` | `401` from the portal: the candidate's session is missing or has expired |
+| `.subscriptionInactive` | `402`: the organisation's Careers Orbit trial or plan has ended, so the career site is paused. Not retried |
 | `.rateLimited(retryAfter:message:)` | `429`: wait `retryAfter` seconds |
 | `.http(status:code:message:)` | Any other `4xx`, such as `422 invalid` for a missing field |
 | `.server(status:message:)` | `5xx`, after the retries |
@@ -136,6 +137,8 @@ Everything throws `CareersOrbitError`, apart from `CancellationError` when the c
 | `.invalidPublicKey`, `.invalidURL`, `.invalidInput` | The client was set up wrongly, or an application was refused before it was sent |
 
 Messages are written for candidates, in the language of the request.
+
+When your organisation's Careers Orbit trial or plan has ended, the career site is paused: every call, from the client and the portal, throws `.subscriptionInactive` (status `402`, code `subscription_inactive`) straight away, without retrying, whatever code the API sends. Check `error.isSubscriptionInactive` and show a calm "temporarily unavailable" message instead of the jobs. Nothing is deleted, and jobs and applications come back as soon as an owner chooses a plan.
 
 ## Testing your app
 

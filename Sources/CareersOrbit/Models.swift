@@ -348,7 +348,7 @@ public struct CareersApplicationFiles: Sendable, Hashable {
     }
 }
 
-/// The answer to an application. `updated` is `true` when it updated an earlier application from the same email.
+/// The answer to an application. `updated` is `true` when the same email had already applied to this job, and the first application was kept unchanged.
 public struct CareersApplicationResult: Codable, Sendable, Hashable {
     public var applicationId: String
     public var updated: Bool

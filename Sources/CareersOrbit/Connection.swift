@@ -4,7 +4,7 @@ import FoundationNetworking
 #endif
 
 struct Connection: Sendable {
-    static let version = "0.1.0"
+    static let version = "0.2.0"
     static let userAgent = "CareersOrbit-Swift/\(version)"
     private static let retryDelays: [UInt64] = [250, 750, 2000]
 
@@ -88,6 +88,7 @@ struct Connection: Sendable {
                 lastError = CareersOrbitError.server(status: response.statusCode, message: message)
                 continue
             case 401: throw onUnauthorized?(message) ?? CareersOrbitError.unauthorized(message: message)
+            case 402: throw CareersOrbitError.subscriptionInactive
             case 404: throw CareersOrbitError.notFound(message: message)
             case 429: throw CareersOrbitError.rateLimited(retryAfter: Self.retryAfter(response), message: message)
             default: throw CareersOrbitError.http(status: response.statusCode, code: code ?? "error", message: message)
